@@ -1,0 +1,12 @@
+case,email,password,role,title,amount,purpose,expected
+auth_valid_student,l226543@lhr.nu.edu.pk,password123,student,,,,dashboard.html
+auth_invalid_email,user@gmail.com,password123,student,,,,InvalidCredentialsError
+auth_short_password,l226543@lhr.nu.edu.pk,short,student,,,,InvalidCredentialsError
+funding_submit,,,,Cloud GPU Credits,5000,Project requirement,5000
+funding_approve,,,,Hardware Sensor Kit,3500,Project requirement,Approved
+funding_reject,,,,Conference Travel,12000,Project requirement,Rejected
+e2e_student_login,l226543@lhr.nu.edu.pk,password123,student,,,,dashboard.html
+e2e_supervisor_login,sup.1@lhr.nu.edu.pk,password123,supervisor,,,,supervisor.html
+e2e_invalid_login,sup.1@nu.edu.pk,password123,student,,,,disabled
+e2e_module1_request,,,,GPU Cloud Credits,5000,Model training,GPU Cloud Credits
+e2e_supervisor_rubric,sup.1@lhr.nu.edu.pk,password123,supervisor,,,,90
