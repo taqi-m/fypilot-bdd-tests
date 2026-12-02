@@ -1,0 +1,45 @@
+[1m========================================= test session starts ==========================================[0m
+platform linux -- Python 3.13.17, pytest-9.1.1, pluggy-1.7.0 -- /usr/local/bin/python3
+metadata: {'Python': '3.13.17', 'Platform': 'Linux-6.18.44-fc-v153-x86_64-with-glibc2.39', 'Packages': {'pytest': '9.1.1', 'pluggy': '1.7.0'}, 'Plugins': {'platformdirs': '4.12.4', 'anyio': '4.15.1', 'timeout': '2.4.0', 'playwright': '0.10.0', 'metadata': '3.1.1', 'cov': '7.1.0', 'html': '4.2.0'}, 'JAVA_HOME': '/usr/lib/jvm/java-21-openjdk-amd64'}
+rootdir: /home/claude/fypilot-pytest
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.12.4, anyio-4.15.1, timeout-2.4.0, playwright-0.10.0, metadata-3.1.1, cov-7.1.0, html-4.2.0
+[1mcollecting ... [0mcollected 245 items / 217 deselected / 28 selected
+
+tests/test_e2e_browser.py::test_student_can_log_in_and_reach_dashboard[chromium] [32mPASSED[0m[32m          [  3%][0m
+tests/test_e2e_browser.py::test_live_email_validation_message[chromium-someone@gmail.com-True] [32mPASSED[0m[32m [  7%][0m
+tests/test_e2e_browser.py::test_live_email_validation_message[chromium-w.saqib@student.nu.edu.pk-False] [32mPASSED[0m[32m [ 10%][0m
+tests/test_e2e_browser.py::test_show_hide_password_toggle[chromium] [32mPASSED[0m[32m                       [ 14%][0m
+tests/test_e2e_browser.py::test_role_based_routing[chromium-supervisor-supervisor.html] [32mPASSED[0m[32m   [ 17%][0m
+tests/test_e2e_browser.py::test_role_based_routing[chromium-library-roles.html] [32mPASSED[0m[32m           [ 21%][0m
+tests/test_e2e_browser.py::test_blocked_session_storage_shows_safe_error[chromium] [32mPASSED[0m[32m        [ 25%][0m
+tests/test_e2e_browser.py::test_protected_pages_redirect_anonymous_users[chromium-dashboard.html] [32mPASSED[0m[32m [ 28%][0m
+tests/test_e2e_browser.py::test_protected_pages_redirect_anonymous_users[chromium-supervisor.html] [32mPASSED[0m[32m [ 32%][0m
+tests/test_e2e_browser.py::test_protected_pages_redirect_anonymous_users[chromium-module1.html] [32mPASSED[0m[32m [ 35%][0m
+tests/test_e2e_browser.py::test_protected_pages_redirect_anonymous_users[chromium-module2.html] [32mPASSED[0m[32m [ 39%][0m
+tests/test_e2e_browser.py::test_student_cannot_open_supervisor_dashboard[chromium] [32mPASSED[0m[32m        [ 42%][0m
+tests/test_e2e_browser.py::test_upload_advances_milestone_tracker[chromium] [32mPASSED[0m[32m               [ 46%][0m
+tests/test_e2e_browser.py::test_access_denied_banner_hidden_until_needed[chromium] [32mPASSED[0m[32m        [ 50%][0m
+tests/test_e2e_browser.py::test_initial_progress_matches_tracker_rule[chromium] [32mPASSED[0m[32m           [ 53%][0m
+tests/test_e2e_browser.py::test_notification_bell_clears_unread_badge[chromium] [32mPASSED[0m[32m           [ 57%][0m
+tests/test_e2e_browser.py::test_access_denied_message_is_readable[chromium] [32mPASSED[0m[32m               [ 60%][0m
+tests/test_e2e_browser.py::test_module1_valid_request_appears_in_list[chromium] [32mPASSED[0m[32m           [ 64%][0m
+tests/test_e2e_browser.py::test_module1_rejects_zero_amount[chromium] [32mPASSED[0m[32m                     [ 67%][0m
+tests/test_e2e_browser.py::test_module2_archive_search[chromium--all-7 projects shown] [32mPASSED[0m[32m    [ 71%][0m
+tests/test_e2e_browser.py::test_module2_archive_search[chromium-phishing-all-1 project shown] [32mPASSED[0m[32m [ 75%][0m
+tests/test_e2e_browser.py::test_module2_archive_search[chromium--web-2 projects shown] [32mPASSED[0m[32m    [ 78%][0m
+tests/test_e2e_browser.py::test_module2_archive_search[chromium-zzz-all-0 projects shown] [32mPASSED[0m[32m [ 82%][0m
+tests/test_e2e_browser.py::test_supervisor_grade_updates_live[chromium] [32mPASSED[0m[32m                   [ 85%][0m
+tests/test_e2e_browser.py::test_capture_page_screenshot[chromium-login.html-None] [32mPASSED[0m[32m         [ 89%][0m
+tests/test_e2e_browser.py::test_capture_page_screenshot[chromium-dashboard.html-student] [32mPASSED[0m[32m  [ 92%][0m
+tests/test_e2e_browser.py::test_capture_page_screenshot[chromium-supervisor.html-supervisor] [32mPASSED[0m[32m [ 96%][0m
+tests/test_e2e_browser.py::test_capture_page_screenshot[chromium-status.html-None] [32mPASSED[0m[32m        [100%][0m
+
+========================================= slowest 5 durations ==========================================
+1.61s call     tests/test_e2e_browser.py::test_upload_advances_milestone_tracker[chromium]
+1.47s call     tests/test_e2e_browser.py::test_blocked_session_storage_shows_safe_error[chromium]
+1.23s call     tests/test_e2e_browser.py::test_student_can_log_in_and_reach_dashboard[chromium]
+1.12s call     tests/test_e2e_browser.py::test_role_based_routing[chromium-library-roles.html]
+1.12s call     tests/test_e2e_browser.py::test_role_based_routing[chromium-supervisor-supervisor.html]
+[32m================================= [32m[1m28 passed[0m, [33m217 deselected[0m[32m in 16.27s[0m[32m ==================================[0m

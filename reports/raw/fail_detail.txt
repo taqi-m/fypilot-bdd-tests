@@ -1,0 +1,40 @@
+[1m======================================= test session starts ========================================[0m
+platform linux -- Python 3.13.17, pytest-9.1.1, pluggy-1.7.0
+rootdir: /home/claude/fypilot-pytest
+configfile: pytest.ini
+plugins: platformdirs-4.12.4, anyio-4.15.1, timeout-2.4.0, playwright-0.10.0, metadata-3.1.1, cov-7.1.0, html-4.2.0
+collected 2 items
+
+tests/test_validators.py [31mF[0m[31mF[0m[31m                                                                  [100%][0m
+
+============================================= FAILURES =============================================
+[31m[1m____________________________ test_zero_funding_amount_is_rejected[0000] ____________________________[0m
+
+amount = '0000'
+
+    [0m[37m@pytest[39;49;00m.mark.parametrize([33m"[39;49;00m[33mamount[39;49;00m[33m"[39;49;00m, [[33m"[39;49;00m[33m0000[39;49;00m[33m"[39;49;00m, [33m"[39;49;00m[33m0000000[39;49;00m[33m"[39;49;00m])[90m[39;49;00m
+    [94mdef[39;49;00m[90m [39;49;00m[92mtest_zero_funding_amount_is_rejected[39;49;00m(amount):[90m[39;49;00m
+    [90m    [39;49;00m[33m"""Requirement: a funding request must ask for a positive amount of money."""[39;49;00m[90m[39;49;00m
+>       [94massert[39;49;00m v.is_valid_amount(amount) [95mis[39;49;00m [94mFalse[39;49;00m[90m[39;49;00m
+[1m[31mE       AssertionError: assert True is False[0m
+[1m[31mE        +  where True = <function is_valid_amount at 0x7f1cb2608680>('0000')[0m
+[1m[31mE        +    where <function is_valid_amount at 0x7f1cb2608680> = v.is_valid_amount[0m
+
+[1m[31mtests/test_validators.py[0m:60: AssertionError
+[31m[1m__________________________ test_zero_funding_amount_is_rejected[0000000] ___________________________[0m
+
+amount = '0000000'
+
+    [0m[37m@pytest[39;49;00m.mark.parametrize([33m"[39;49;00m[33mamount[39;49;00m[33m"[39;49;00m, [[33m"[39;49;00m[33m0000[39;49;00m[33m"[39;49;00m, [33m"[39;49;00m[33m0000000[39;49;00m[33m"[39;49;00m])[90m[39;49;00m
+    [94mdef[39;49;00m[90m [39;49;00m[92mtest_zero_funding_amount_is_rejected[39;49;00m(amount):[90m[39;49;00m
+    [90m    [39;49;00m[33m"""Requirement: a funding request must ask for a positive amount of money."""[39;49;00m[90m[39;49;00m
+>       [94massert[39;49;00m v.is_valid_amount(amount) [95mis[39;49;00m [94mFalse[39;49;00m[90m[39;49;00m
+[1m[31mE       AssertionError: assert True is False[0m
+[1m[31mE        +  where True = <function is_valid_amount at 0x7f1cb2608680>('0000000')[0m
+[1m[31mE        +    where <function is_valid_amount at 0x7f1cb2608680> = v.is_valid_amount[0m
+
+[1m[31mtests/test_validators.py[0m:60: AssertionError
+[36m[1m===================================== short test summary info ======================================[0m
+[31mFAILED[0m tests/test_validators.py::[1mtest_zero_funding_amount_is_rejected[0000][0m - AssertionError: assert True is False
+[31mFAILED[0m tests/test_validators.py::[1mtest_zero_funding_amount_is_rejected[0000000][0m - AssertionError: assert True is False
+[31m======================================== [31m[1m2 failed[0m[31m in 0.05s[0m[31m =========================================[0m

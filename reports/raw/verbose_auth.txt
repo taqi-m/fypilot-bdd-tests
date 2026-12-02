@@ -1,0 +1,37 @@
+[1m========================================= test session starts ==========================================[0m
+platform linux -- Python 3.13.17, pytest-9.1.1, pluggy-1.7.0 -- /usr/local/bin/python3
+metadata: {'Python': '3.13.17', 'Platform': 'Linux-6.18.44-fc-v153-x86_64-with-glibc2.39', 'Packages': {'pytest': '9.1.1', 'pluggy': '1.7.0'}, 'Plugins': {'platformdirs': '4.12.4', 'anyio': '4.15.1', 'timeout': '2.4.0', 'playwright': '0.10.0', 'metadata': '3.1.1', 'cov': '7.1.0', 'html': '4.2.0'}, 'JAVA_HOME': '/usr/lib/jvm/java-21-openjdk-amd64'}
+rootdir: /home/claude/fypilot-pytest
+configfile: pytest.ini
+plugins: platformdirs-4.12.4, anyio-4.15.1, timeout-2.4.0, playwright-0.10.0, metadata-3.1.1, cov-7.1.0, html-4.2.0
+[1mcollecting ... [0mcollected 25 items
+
+tests/test_auth.py::test_login_routes_each_role_to_its_own_home[student-dashboard.html] [32mPASSED[0m[32m   [  4%][0m
+tests/test_auth.py::test_login_routes_each_role_to_its_own_home[supervisor-supervisor.html] [32mPASSED[0m[32m [  8%][0m
+tests/test_auth.py::test_login_routes_each_role_to_its_own_home[panelist-roles.html] [32mPASSED[0m[32m      [ 12%][0m
+tests/test_auth.py::test_login_routes_each_role_to_its_own_home[coordinator-roles.html] [32mPASSED[0m[32m   [ 16%][0m
+tests/test_auth.py::test_login_routes_each_role_to_its_own_home[library-roles.html] [32mPASSED[0m[32m       [ 20%][0m
+tests/test_auth.py::test_successful_login_persists_session [32mPASSED[0m[32m                                [ 24%][0m
+tests/test_auth.py::test_non_university_email_raises [32mPASSED[0m[32m                                      [ 28%][0m
+tests/test_auth.py::test_short_password_raises [32mPASSED[0m[32m                                            [ 32%][0m
+tests/test_auth.py::test_unknown_role_raises [32mPASSED[0m[32m                                              [ 36%][0m
+tests/test_auth.py::test_failed_bot_check_blocks_login [32mPASSED[0m[32m                                    [ 40%][0m
+tests/test_auth.py::test_session_store_failure_is_detected_not_silent[blocked] [32mPASSED[0m[32m            [ 44%][0m
+tests/test_auth.py::test_session_store_failure_is_detected_not_silent[lossy] [32mPASSED[0m[32m              [ 48%][0m
+tests/test_auth.py::test_corrupted_session_data_is_treated_as_logged_out [32mPASSED[0m[32m                  [ 52%][0m
+tests/test_auth.py::test_guard_without_session_redirects_to_login [32mPASSED[0m[32m                         [ 56%][0m
+tests/test_auth.py::test_guard_sends_wrong_role_to_its_own_home [32mPASSED[0m[32m                           [ 60%][0m
+tests/test_auth.py::test_guard_admits_any_signed_in_user_when_no_roles_given [32mPASSED[0m[32m              [ 64%][0m
+tests/test_auth.py::test_logout_clears_session [32mPASSED[0m[32m                                            [ 68%][0m
+tests/test_auth.py::test_unknown_role_home_falls_back_to_login [32mPASSED[0m[32m                            [ 72%][0m
+tests/test_auth.py::test_profile_text_has_no_encoding_corruption[student] [32mPASSED[0m[32m                 [ 76%][0m
+tests/test_auth.py::test_profile_text_has_no_encoding_corruption[supervisor] [32mPASSED[0m[32m              [ 80%][0m
+tests/test_auth.py::test_profile_text_has_no_encoding_corruption[panelist] [32mPASSED[0m[32m                [ 84%][0m
+tests/test_auth.py::test_profile_text_has_no_encoding_corruption[coordinator] [32mPASSED[0m[32m             [ 88%][0m
+tests/test_auth.py::test_profile_text_has_no_encoding_corruption[library] [32mPASSED[0m[32m                 [ 92%][0m
+tests/test_auth.py::test_student_email_cannot_sign_in_as_supervisor [33mXFAIL[0m (Known prototype l...)[32m [ 96%][0m
+tests/test_auth.py::test_password_reset_email_is_delivered [33mSKIPPED[0m (Password reset is a prot...)[32m [100%][0m
+
+[36m[1m======================================= short test summary info ========================================[0m
+[33mSKIPPED[0m [1] tests/test_auth.py:126: Password reset is a prototype placeholder — the e-mail backend is planned for next semester
+[32m=============================== [32m[1m23 passed[0m, [33m1 skipped[0m, [33m1 xfailed[0m[32m in 0.04s[0m[32m ===============================[0m

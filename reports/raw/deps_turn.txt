@@ -1,0 +1,36 @@
+[1m========================================= test session starts ==========================================[0m
+platform linux -- Python 3.13.17, pytest-9.1.1, pluggy-1.7.0 -- /usr/local/bin/python3
+metadata: {'Python': '3.13.17', 'Platform': 'Linux-6.18.44-fc-v153-x86_64-with-glibc2.39', 'Packages': {'pytest': '9.1.1', 'pluggy': '1.7.0'}, 'Plugins': {'platformdirs': '4.12.4', 'anyio': '4.15.1', 'timeout': '2.4.0', 'playwright': '0.10.0', 'metadata': '3.1.1', 'cov': '7.1.0', 'html': '4.2.0'}, 'JAVA_HOME': '/usr/lib/jvm/java-21-openjdk-amd64'}
+rootdir: /home/claude/fypilot-pytest
+configfile: pytest.ini
+plugins: platformdirs-4.12.4, anyio-4.15.1, timeout-2.4.0, playwright-0.10.0, metadata-3.1.1, cov-7.1.0, html-4.2.0
+[1mcollecting ... [0mcollected 26 items
+
+tests/test_dependencies.py::test_python_model_matches_web_app_components [32mPASSED[0m[32m                  [  3%][0m
+tests/test_dependencies.py::test_python_model_matches_web_app_dependencies [32mPASSED[0m[32m                [  7%][0m
+tests/test_dependencies.py::test_shipped_matrix_is_consistent_with_dependency_list [32mPASSED[0m[32m        [ 11%][0m
+tests/test_dependencies.py::test_no_component_depends_on_itself [32mPASSED[0m[32m                           [ 15%][0m
+tests/test_dependencies.py::test_architecture_has_no_circular_dependencies [32mPASSED[0m[32m                [ 19%][0m
+tests/test_dependencies.py::test_cycle_detector_finds_a_cycle [32mPASSED[0m[32m                             [ 23%][0m
+tests/test_dependencies.py::test_shared_ui_core_is_the_most_critical_component [32mPASSED[0m[32m            [ 26%][0m
+tests/test_dependencies.py::test_failure_impact_analysis[turnstile] [32mPASSED[0m[32m                       [ 30%][0m
+tests/test_dependencies.py::test_failure_impact_analysis[ui-core] [32mPASSED[0m[32m                         [ 34%][0m
+tests/test_dependencies.py::test_failure_impact_analysis[session] [32mPASSED[0m[32m                         [ 38%][0m
+tests/test_dependencies.py::test_failure_impact_analysis[archive-leaf] [32mPASSED[0m[32m                    [ 42%][0m
+tests/test_dependencies.py::test_impact_of_unknown_component_raises [32mPASSED[0m[32m                       [ 46%][0m
+tests/test_turnstile.py::test_valid_token_is_accepted [32mPASSED[0m[32m                                     [ 50%][0m
+tests/test_turnstile.py::test_rejected_token_fails [32mPASSED[0m[32m                                        [ 53%][0m
+tests/test_turnstile.py::test_network_failure_fails_closed[ConnectionError] [32mPASSED[0m[32m               [ 57%][0m
+tests/test_turnstile.py::test_network_failure_fails_closed[Timeout] [32mPASSED[0m[32m                       [ 61%][0m
+tests/test_turnstile.py::test_malformed_json_fails_closed [32mPASSED[0m[32m                                 [ 65%][0m
+tests/test_turnstile.py::test_without_worker_url_no_network_call_is_made [32mPASSED[0m[32m                  [ 69%][0m
+tests/test_turnstile.py::test_worker_rejects_bad_requests[wrong-method] [32mPASSED[0m[32m                   [ 73%][0m
+tests/test_turnstile.py::test_worker_rejects_bad_requests[foreign-origin] [32mPASSED[0m[32m                 [ 76%][0m
+tests/test_turnstile.py::test_worker_rejects_bad_requests[bad-json] [32mPASSED[0m[32m                       [ 80%][0m
+tests/test_turnstile.py::test_worker_rejects_bad_requests[no-token] [32mPASSED[0m[32m                       [ 84%][0m
+tests/test_turnstile.py::test_worker_rejects_bad_requests[token-too-long] [32mPASSED[0m[32m                 [ 88%][0m
+tests/test_turnstile.py::test_worker_rejects_bad_requests[hostname-mismatch] [32mPASSED[0m[32m              [ 92%][0m
+tests/test_turnstile.py::test_worker_accepts_valid_request_from_allowed_origin [32mPASSED[0m[32m            [ 96%][0m
+tests/test_turnstile.py::test_worker_reports_unreachable_cloudflare [32mPASSED[0m[32m                       [100%][0m
+
+[32m========================================== [32m[1m26 passed[0m[32m in 0.08s[0m[32m ==========================================[0m

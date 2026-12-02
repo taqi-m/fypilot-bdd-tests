@@ -1,0 +1,161 @@
+[1m============================================ test session starts =============================================[0m
+platform linux -- Python 3.13.17, pytest-9.1.1, pluggy-1.7.0
+rootdir: /home/claude/fypilot-pytest
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.12.4, anyio-4.15.1, timeout-2.4.0, playwright-0.10.0, metadata-3.1.1, cov-7.1.0, html-4.2.0
+collected 245 items
+
+tests/test_archive_grading_originality.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m      [ 22%][0m
+tests/test_auth.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31mF[0m[31mF[0m[31mF[0m[32m.[0m[33mx[0m[33ms[0m[31m                                                           [ 32%][0m
+tests/test_dependencies.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                                                [ 37%][0m
+tests/test_e2e_browser.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31mF[0m[31mF[0m[32m.[0m[31mF[0m[32m.[0m[31mF[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                                 [ 48%][0m
+tests/test_funding.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                                                 [ 55%][0m
+tests/test_live_site.py [33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[31m                                                                       [ 58%][0m
+tests/test_milestones.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                                                  [ 63%][0m
+tests/test_static_site.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31mF[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                     [ 80%][0m
+tests/test_turnstile.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                                                 [ 85%][0m
+tests/test_validators.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31mF[0m[31mF[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31mF[0m[31mF[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                           [100%][0m
+
+================================================== FAILURES ==================================================
+[1m[31mE   AssertionError: assert ' ? ' not in 'Supervisor ? Faculty'[0m
+[1m[31m      [0m
+[1m[31m      ' ? ' is contained here:[0m
+[1m[31m        Supervisor ? Faculty[0m
+[1m[31m      ?           +++[0m
+/home/claude/fypilot-pytest/tests/test_auth.py:114: AssertionError: assert ' ? ' not in 'Supervisor ? Faculty'
+[1m[31mE   AssertionError: assert ' ? ' not in 'Panel ? Faculty'[0m
+[1m[31m      [0m
+[1m[31m      ' ? ' is contained here:[0m
+[1m[31m        Panel ? Faculty[0m
+[1m[31m      ?      +++[0m
+/home/claude/fypilot-pytest/tests/test_auth.py:114: AssertionError: assert ' ? ' not in 'Panel ? Faculty'
+[1m[31mE   AssertionError: assert ' ? ' not in 'Coordinator ? CS Dept'[0m
+[1m[31m      [0m
+[1m[31m      ' ? ' is contained here:[0m
+[1m[31m        Coordinator ? CS Dept[0m
+[1m[31m      ?            +++[0m
+/home/claude/fypilot-pytest/tests/test_auth.py:114: AssertionError: assert ' ? ' not in 'Coordinator ? CS Dept'
+[1m[31mE   AssertionError: Locator expected to be hidden[0m
+[1m[31m    Actual value: visible [0m
+[1m[31m    Call log:[0m
+[1m[31m      - Expect "to_be_hidden" locator("#deniedBanner") with timeout 5000ms[0m
+[1m[31m      - waiting for locator("#deniedBanner")[0m
+[1m[31m        14 × locator resolved to <div hidden="" role="alert" id="deniedBanner" class="denied-banner">…</div>[0m
+[1m[31m           - unexpected value "visible"[0m
+[1m[31m    [0m
+[1m[31m    Aria snapshot:[0m
+[1m[31m    - alert: Access Denied[0m
+/home/claude/fypilot-pytest/tests/test_e2e_browser.py:101: AssertionError: Locator expected to be hidden
+[1m[31mE   AssertionError: Locator expected to contain text '50% complete'[0m
+[1m[31m    Actual value: Current Stage: Mid-Evaluation (In Progress — 33% complete) [0m
+[1m[31m    Call log:[0m
+[1m[31m      - Expect "to_contain_text" locator("#stageLabelText") with timeout 5000ms[0m
+[1m[31m      - waiting for locator("#stageLabelText")[0m
+[1m[31m        14 × locator resolved to <span id="stageLabelText">Current Stage: Mid-Evaluation (In Progress — 33% …</span>[0m
+[1m[31m           - unexpected value "Current Stage: Mid-Evaluation (In Progress — 33% complete)"[0m
+[1m[31m    [0m
+[1m[31m    Aria snapshot:[0m
+[1m[31m    - text: "Current Stage: Mid-Evaluation (In Progress — 33% complete)"[0m
+/home/claude/fypilot-pytest/tests/test_e2e_browser.py:110: AssertionError: Locator expected to contain text '50% complete'
+[1m[31mE   AssertionError: encoding defect on screen: 'Access Denied ? “Approve funding requests” is restricted to Supervisor.'[0m
+[1m[31m    assert 'Access Denied ?' not in 'Access Deni... Supervisor.'[0m
+[1m[31m      [0m
+[1m[31m      'Access Denied ?' is contained here:[0m
+[1m[31m        Access Denied ? “Approve funding requests” is restricted to Supervisor.[0m
+[1m[31m      ? +++++++++++++++[0m
+/home/claude/fypilot-pytest/tests/test_e2e_browser.py:125: AssertionError: encoding defect on screen: 'Access Denied ? “Approve funding requests” is restricted to Supervisor.'
+[1m[31mE   AssertionError: Locator expected to be visible[0m
+[1m[31m    Actual value: hidden [0m
+[1m[31m    Call log:[0m
+[1m[31m      - Expect "to_be_visible" locator("#m1AmtErr") with timeout 5000ms[0m
+[1m[31m      - waiting for locator("#m1AmtErr")[0m
+[1m[31m        14 × locator resolved to <p role="alert" id="m1AmtErr" class="field-error">Enter a valid amount in PKR (4–7 digits, e.g. 250…</p>[0m
+[1m[31m           - unexpected value "hidden"[0m
+[1m[31m    [0m
+[1m[31m    Aria snapshot:[0m
+[1m[31m    - link "Skip to main content":[0m
+[1m[31m      - /url: "#m1Main"[0m
+[1m[31m    - banner:[0m
+[1m[31m      - link "FYPilot home":[0m
+[1m[31m        - /url: index.html[0m
+[1m[31m        - text: FYPilot.[0m
+[1m[31m      - navigation "Modules":[0m
+[1m[31m        - link "Dashboard":[0m
+[1m[31m          - /url: dashboard.html[0m
+[1m[31m        - link "Module 1":[0m
+[1m[31m          - /url: module1.html[0m
+[1m[31m        - link "Module 2":[0m
+[1m[31m          - /url: module2.html[0m
+[1m[31m      - button "Account menu": MW[0m
+[1m[31m    - main:[0m
+[1m[31m      - heading "Module 1 · Submit Proposal & Funding" [level=1][0m
+[1m[31m      - paragraph: Create a validated funding request — the module keeps your requests in a live list.[0m
+[1m[31m      - text: Create-style module[0m
+[1m[31m      - link "Open Module 2 →":[0m
+[1m[31m        - /url: module2.html[0m
+[1m[31m      - text: "Module 1 — front-end only: sample data lives in a JavaScript array and resets on refresh (no database required)."[0m
+[1m[31m      - region "New Funding Request":[0m
+[1m[31m        - text: New Funding Request Proposal title[0m
+[1m[31m        - textbox "Proposal title":[0m
+[1m[31m          - /placeholder: e.g. FYPilot — FYP lifecycle platform[0m
+[1m[31m        - text: Funding amount (PKR)[0m
+[1m[31m        - textbox "Funding amount (PKR)":[0m
+[1m[31m          - /placeholder: e.g. 25000[0m
+[1m[31m        - text: Purpose[0m
+[1m[31m        - textbox "Purpose":[0m
+[1m[31m          - /placeholder: e.g. Cloud hosting, OCR API credits and demo hardware[0m
+[1m[31m        - button "Submit request"[0m
+[1m[31m      - region "My Requests":[0m
+[1m[31m        - text: My Requests 2 items FYPilot — FYP lifecycle automation Pending PKR 45,000[0m
+[1m[31m        - paragraph: Cloud hosting + OCR API credits[0m
+[1m[31m        - text: Zero rupee request Pending PKR 0[0m
+[1m[31m        - paragraph: Should never be accepted[0m
+[1m[31m      - region "Security-awareness note (Part 6)":[0m
+[1m[31m        - text: Security-awareness note (Part 6)[0m
+[1m[31m        - paragraph:[0m
+[1m[31m          - strong: "Possible misuse:"[0m
+[1m[31m          - text: submitting an unrealistic/negative amount or fake roll data.[0m
+[1m[31m          - strong: "Response:"[0m
+[1m[31m          - text: the form validates the amount format/range (4–7 digits) and requires a non-empty purpose; invalid values are rejected with inline messages. Front-end validation alone cannot enforce security — the backend will re-validate every request in a later phase.[0m
+/home/claude/fypilot-pytest/tests/test_e2e_browser.py:147: AssertionError: Locator expected to be visible
+[1m[31mE   AssertionError: ['                Student ? M. Waqas', '                Supervisor ? Dr. Tahir'][0m
+[1m[31m    assert not <re.Match object; span=(1515, 1520), match='t ? M'>[0m
+[1m[31m     +  where <re.Match object; span=(1515, 1520), match='t ? M'> = <function search at 0x7f952f09b9c0>('\\w \\? \\w', '\n \n \n \n \n Sign in — FYPilot | FAST NUCES \n \n \n \n \n \n \n \n \n \n Skip to login form \n \n \n \n \n \n \n F...uct. \n \n \n Create account \n \n Prototype — accounts are not persisted until the backend is live. \n \n \n \n \n \n')[0m
+[1m[31m     +    where <function search at 0x7f952f09b9c0> = re.search[0m
+/home/claude/fypilot-pytest/tests/test_static_site.py:60: AssertionError: ['                Student ? M. Waqas', '                Supervisor ? Dr. Tahir']
+[1m[31mE   AssertionError: assert True is False[0m
+[1m[31m     +  where True = <function is_university_email at 0x7f952dbcc680>('student@..nu.edu.pk')[0m
+[1m[31m     +    where <function is_university_email at 0x7f952dbcc680> = v.is_university_email[0m
+/home/claude/fypilot-pytest/tests/test_validators.py:33: AssertionError: assert True is False
+[1m[31mE   AssertionError: assert True is False[0m
+[1m[31m     +  where True = <function is_university_email at 0x7f952dbcc680>('student@-.nu.edu.pk')[0m
+[1m[31m     +    where <function is_university_email at 0x7f952dbcc680> = v.is_university_email[0m
+/home/claude/fypilot-pytest/tests/test_validators.py:33: AssertionError: assert True is False
+[1m[31mE   AssertionError: assert True is False[0m
+[1m[31m     +  where True = <function is_valid_amount at 0x7f952dbcc860>('0000')[0m
+[1m[31m     +    where <function is_valid_amount at 0x7f952dbcc860> = v.is_valid_amount[0m
+/home/claude/fypilot-pytest/tests/test_validators.py:60: AssertionError: assert True is False
+[1m[31mE   AssertionError: assert True is False[0m
+[1m[31m     +  where True = <function is_valid_amount at 0x7f952dbcc860>('0000000')[0m
+[1m[31m     +    where <function is_valid_amount at 0x7f952dbcc860> = v.is_valid_amount[0m
+/home/claude/fypilot-pytest/tests/test_validators.py:60: AssertionError: assert True is False
+[36m[1m========================================== short test summary info ===========================================[0m
+[33mSKIPPED[0m [1] tests/test_auth.py:126: Password reset is a prototype placeholder — the e-mail backend is planned for next semester
+[33mSKIPPED[0m [6] tests/test_live_site.py:19: no internet connection to fypilot.vercel.app
+[33mSKIPPED[0m [1] tests/test_live_site.py:26: no internet connection to fypilot.vercel.app
+[33mSKIPPED[0m [1] tests/test_live_site.py:32: no internet connection to fypilot.vercel.app
+[33mXFAIL[0m tests/test_auth.py::[1mtest_student_email_cannot_sign_in_as_supervisor[0m - Known prototype limitation: the role is self-declared on the login form; a backend directory lookup is needed.
+[31mFAILED[0m tests/test_auth.py::[1mtest_profile_text_has_no_encoding_corruption[supervisor][0m - AssertionError: assert ' ? ' not in 'Supervisor ? Faculty'
+[31mFAILED[0m tests/test_auth.py::[1mtest_profile_text_has_no_encoding_corruption[panelist][0m - AssertionError: assert ' ? ' not in 'Panel ? Faculty'
+[31mFAILED[0m tests/test_auth.py::[1mtest_profile_text_has_no_encoding_corruption[coordinator][0m - AssertionError: assert ' ? ' not in 'Coordinator ? CS Dept'
+[31mFAILED[0m tests/test_e2e_browser.py::[1mtest_access_denied_banner_hidden_until_needed[chromium][0m - AssertionError: Locator expected to be hidden
+[31mFAILED[0m tests/test_e2e_browser.py::[1mtest_initial_progress_matches_tracker_rule[chromium][0m - AssertionError: Locator expected to contain text '50% complete'
+[31mFAILED[0m tests/test_e2e_browser.py::[1mtest_access_denied_message_is_readable[chromium][0m - AssertionError: encoding defect on screen: 'Access Denied ? “Approve funding requests” is restricted to S...
+[31mFAILED[0m tests/test_e2e_browser.py::[1mtest_module1_rejects_zero_amount[chromium][0m - AssertionError: Locator expected to be visible
+[31mFAILED[0m tests/test_static_site.py::[1mtest_visible_text_has_no_encoding_corruption[login.html][0m - AssertionError: ['                Student ? M. Waqas', '                Supervisor ? Dr. Tahir']
+[31mFAILED[0m tests/test_validators.py::[1mtest_invalid_university_emails_are_rejected[double-dot-domain][0m - AssertionError: assert True is False
+[31mFAILED[0m tests/test_validators.py::[1mtest_invalid_university_emails_are_rejected[hyphen-label][0m - AssertionError: assert True is False
+[31mFAILED[0m tests/test_validators.py::[1mtest_zero_funding_amount_is_rejected[0000][0m - AssertionError: assert True is False
+[31mFAILED[0m tests/test_validators.py::[1mtest_zero_funding_amount_is_rejected[0000000][0m - AssertionError: assert True is False
+[31m=========================== [31m[1m12 failed[0m, [32m223 passed[0m, [33m9 skipped[0m, [33m1 xfailed[0m[31m in 31.42s[0m[31m ============================[0m

@@ -1,0 +1,46 @@
+[1m============================================ test session starts =============================================[0m
+platform linux -- Python 3.13.17, pytest-9.1.1, pluggy-1.7.0
+rootdir: /home/claude/fypilot-pytest
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.12.4, anyio-4.15.1, timeout-2.4.0, playwright-0.10.0, metadata-3.1.1, cov-7.1.0, html-4.2.0
+collected 245 items
+
+tests/test_archive_grading_originality.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m      [ 22%][0m
+tests/test_auth.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[33ms[0m[32m                                                           [ 32%][0m
+tests/test_dependencies.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                [ 37%][0m
+tests/test_e2e_browser.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                 [ 48%][0m
+tests/test_funding.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                 [ 55%][0m
+tests/test_live_site.py [33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[32m                                                                       [ 58%][0m
+tests/test_milestones.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                  [ 63%][0m
+tests/test_static_site.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                     [ 80%][0m
+tests/test_turnstile.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                 [ 85%][0m
+tests/test_validators.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                           [100%][0m
+
+=============================================== tests coverage ===============================================
+______________________________ coverage: platform linux, python 3.13.17-final-0 ______________________________
+
+Name                      Stmts   Miss  Cover   Missing
+-------------------------------------------------------
+fypilot/__init__.py           2      0   100%
+fypilot/archive.py           17      0   100%
+fypilot/auth.py              79      2    97%   104-105
+fypilot/dependencies.py      47      0   100%
+fypilot/funding.py           60      0   100%
+fypilot/grading.py           28      0   100%
+fypilot/milestones.py        27      0   100%
+fypilot/originality.py       28      0   100%
+fypilot/turnstile.py         30      0   100%
+fypilot/utils.py             17      0   100%
+fypilot/validators.py        51      0   100%
+-------------------------------------------------------
+TOTAL                       386      2    99%
+Coverage HTML written to dir reports/coverage
+------------- Generated html report: file:///home/claude/fypilot-pytest/reports/test-report.html -------------
+[36m[1m========================================== short test summary info ===========================================[0m
+[33mSKIPPED[0m [1] tests/test_auth.py:126: Password reset is a prototype placeholder — the e-mail backend is planned for next semester
+[33mSKIPPED[0m [6] tests/test_live_site.py:19: no internet connection to fypilot.vercel.app
+[33mSKIPPED[0m [1] tests/test_live_site.py:26: no internet connection to fypilot.vercel.app
+[33mSKIPPED[0m [1] tests/test_live_site.py:32: no internet connection to fypilot.vercel.app
+[33mXFAIL[0m tests/test_auth.py::[1mtest_student_email_cannot_sign_in_as_supervisor[0m - Known prototype limitation: the role is self-declared on the login form; a backend directory lookup is needed.
+[32m================================= [32m[1m235 passed[0m, [33m9 skipped[0m, [33m1 xfailed[0m[32m in 17.94s[0m[32m =================================[0m

@@ -1,0 +1,106 @@
+diff -ru /tmp/claude-0/app_original/assets/css/styles.css ./assets/css/styles.css
+--- /tmp/claude-0/app_original/assets/css/styles.css	2026-10-25 22:40:05.897218811 +0500
++++ ./assets/css/styles.css	2026-10-25 22:46:31.451362586 +0500
+@@ -1198,6 +1198,7 @@
+   background: var(--danger-50); border: 1px solid var(--danger-200);
+   color: var(--danger-600); font-size: 0.9rem;
+ }
++.denied-banner[hidden] { display: none; }   /* FIX D4: honour the hidden attribute */
+ .denied-banner svg { flex: none; }
+ .denied-banner.shake { animation: shakeX 0.45s ease; }
+ @keyframes shakeX {
+diff -ru /tmp/claude-0/app_original/assets/js/dashboard.js ./assets/js/dashboard.js
+--- /tmp/claude-0/app_original/assets/js/dashboard.js	2026-10-25 22:40:05.897596098 +0500
++++ ./assets/js/dashboard.js	2026-10-25 22:42:06.430155042 +0500
+@@ -290,7 +290,7 @@
+       e.preventDefault();
+       const amount = $("#fundAmount").value.trim();
+       const purpose = $("#fundPurpose").value.trim();
+-      const amtOk = /^\d{4,7}$/.test(amount);
++      const amtOk = /^[1-9]\d{3,6}$/.test(amount);
+       const purOk = purpose.length >= 5;
+ 
+       const err = (id, show, msg) => {
+@@ -369,7 +369,7 @@
+     var banner = $("#deniedBanner");
+     var text = $("#deniedText");
+     if (text) text.textContent =
+-      "Access Denied ? “" + action + "” is restricted to " + roleName + ".";
++      "Access Denied — “" + action + "” is restricted to " + roleName + ".";
+     if (banner) {
+       banner.hidden = false;
+       banner.classList.remove("shake");
+diff -ru /tmp/claude-0/app_original/assets/js/login.js ./assets/js/login.js
+--- /tmp/claude-0/app_original/assets/js/login.js	2026-10-25 22:40:05.897761589 +0500
++++ ./assets/js/login.js	2026-10-25 22:42:06.429674408 +0500
+@@ -12,7 +12,7 @@
+ 
+   /* University email format — FAST-NUCES addresses (e.g. l123456@lhr.nu.edu.pk)
+      are matched by the @<campus>.nu.edu.pk domain rule below. */
+-  const EMAIL_RE = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.nu\.edu\.pk$/;
++  const EMAIL_RE = /^[a-zA-Z0-9._%+-]+@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+nu\.edu\.pk$/;
+ 
+   const ROLES = {
+     student:     { label: "Student", cls: "role-student" },
+@@ -337,9 +337,9 @@
+     /* Activity 2 - demo users: every login resolves to a concrete profile. */
+     const PROFILES = {
+       student: { name: "M. Waqas", roll: "23F-3041" },
+-      supervisor: { name: "Dr. Tahir", roll: "Supervisor ? Faculty" },
+-      panelist: { name: "Panelist A", roll: "Panel ? Faculty" },
+-      coordinator: { name: "FYP Coordinator", roll: "Coordinator ? CS Dept" },
++      supervisor: { name: "Dr. Tahir", roll: "Supervisor · Faculty" },
++      panelist: { name: "Panelist A", roll: "Panel · Faculty" },
++      coordinator: { name: "FYP Coordinator", roll: "Coordinator · CS Dept" },
+       library: { name: "Library Officer", roll: "Library Staff" }
+     };
+     const profile = Object.assign({ role: roleKey }, PROFILES[roleKey] || PROFILES.student);
+diff -ru /tmp/claude-0/app_original/assets/js/module1.js ./assets/js/module1.js
+--- /tmp/claude-0/app_original/assets/js/module1.js	2026-10-25 22:40:05.897873367 +0500
++++ ./assets/js/module1.js	2026-10-25 22:42:06.430639554 +0500
+@@ -91,7 +91,7 @@
+       const purpose = $("#m1Purpose").value.trim();
+ 
+       const okTitle = title.length >= 3;
+-      const okAmount = /^\d{4,7}$/.test(amount);
++      const okAmount = /^[1-9]\d{3,6}$/.test(amount);
+       const okPurpose = purpose.length >= 5;
+ 
+       setErr("#m1TitleErr", !okTitle, "Proposal title is required (min 3 characters).");
+diff -ru /tmp/claude-0/app_original/dashboard.html ./dashboard.html
+--- /tmp/claude-0/app_original/dashboard.html	2026-10-25 22:40:05.898311409 +0500
++++ ./dashboard.html	2026-10-25 22:46:31.452232671 +0500
+@@ -200,9 +200,9 @@
+             <span id="progressTitle">My FYP Progress</span>
+           </div>
+           <div class="stage-label">
+-            <span id="stageLabelText" style="font-weight:600;font-size:.9rem">Current Stage: Mid-Evaluation (In Progress — 33% complete)</span>
++            <span id="stageLabelText" style="font-weight:600;font-size:.9rem">Current Stage: Mid-Eval (In Progress — 50% complete)</span>
+           </div>
+-          <div class="stage-bar mt-6"><span id="stageBar" style="width:33%"></span></div>
++          <div class="stage-bar mt-6"><span id="stageBar" style="width:50%"></span></div>
+ 
+           <div class="stepper">
+             <div class="step-node done">
+diff -ru /tmp/claude-0/app_original/login.html ./login.html
+--- /tmp/claude-0/app_original/login.html	2026-10-25 22:40:05.898475178 +0500
++++ ./login.html	2026-10-25 22:42:06.431015394 +0500
+@@ -144,15 +144,15 @@
+                 <div class="demo-hint">
+           <svg class="flex-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 12v4"/></svg>
+           <div>
+-            <strong>Demo accounts (Activity 2)</strong> ? click one to autofill, then press Login.
++            <strong>Demo accounts (Activity 2)</strong> — click one to autofill, then press Login.
+             <div class="demo-accounts mt-6">
+               <button type="button" class="btn btn-outline btn-sm" data-demo-account="student">
+                 <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+-                Student ? M. Waqas
++                Student · M. Waqas
+               </button>
+               <button type="button" class="btn btn-outline btn-sm" data-demo-account="supervisor">
+                 <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+-                Supervisor ? Dr. Tahir
++                Supervisor · Dr. Tahir
+               </button>
+             </div>
+             <span class="form-hint mt-6" style="display:block">Try <span id="demoRoleEmail">w.saqib@student.nu.edu.pk</span> / <span id="demoRolePw">12345678</span></span>
